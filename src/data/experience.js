@@ -1,61 +1,81 @@
-import { FaBriefcase, FaPalette, FaServer, FaFlask } from "react-icons/fa";
-export const experience =[
-    {
-        id: "Ozado",
-        role: "Desarrollador Front-End",
-        company: "Ozado",
-        period: "Marzo 2026 - Julio 2026",
-        icon: FaBriefcase,
-        description:
-            "Desarrollo de páginas web utilizando WordPress, React y Next.js para la construcción de interfaces dinámicas y funcionales, priorizando usabilidad y rendimiento.",
-        tech: ["WordPress", "React", "Next.js", "MySQL", "PostgreSQL"],
-        achievements:[
-            "Integración y manejo de bases de datos en MySQL y PostgreSQL",
-            "Colaboración en soluciones web adaptadas a los requerimientos del proyecto",
-            "Aplicación de buenas prácticas de desarrollo front-end para garantizar calidad y mantenibilidad",
-        ],
-    },
-    {
-        id: "Invitro",
-        role: "Desarrollador Jr",
-        company: "Invitro Agencia",
-        icon: FaPalette,
-        description:
-            "Desarrollo de sitios web corporativos en WordPress, seleccionando e integrando plugins estratégicos para maximizar la funcionalidad.",
-        tech: ["WordPress", "UI/UX", "Responsive Design"],
-        achievements: [
-            "Gestión de identidad visual, ajustes de UI/UX y optimización de activos gráficos",
-            "Optimización de velocidad de carga y mantenimiento técnico de la plataforma",
-            "Diseño responsive con pruebas de compatibilidad en diversos navegadores",
-        ],
-    },
-    {
-        id: "printer-md-backend",
-        role: "Desarrollador Back-end",
-        company: "Printer M&D",
-        period: "Agosto 2025 - Octubre 2025",
-        icon: FaServer,
-        description:
-            "Desarrollo backend utilizando Laravel y React.js, con foco en autenticación de usuarios y consumo de APIs REST.",
-        tech: ["Laravel", "React", "REST API", "JWT"],
-        achievements: [
-            "Implementación de autenticación de usuarios",
-            "Implementación de APIs REST para el manejo de peticiones",
-            "Trabajo directo con el framework Laravel en el entorno de desarrollo",
-        ],
-    },
-    {
-        id: "ICSM",
-        role: "Desarrollador Frontend",
-        company: "Instituto Cientifico Sostenible Minero",
-        icon: FaFlask,
-        description:
-            "Colaboración activa en la creación y optimización de la base de datos necesaria para el correcto funcionamiento del sistema.",
-        tech: ["SQL", "Figma", "React"],
-        achievements: [
-            "Control de tipografías, plantillas, forma de diseño e interacción",
-            "Ejecución de pruebas unitarias e integrativas del sistema",
-            "Garantía del correcto funcionamiento entre componentes del sistema",
-        ],
-    },
-];
+export const experience = [
+  {
+    id: "arthromeds",
+    role: "Analista TI y Desarrollador",
+    company: "Arthromeds / Clínica Arthrosalud",
+    period: "Septiembre 2026 – Noviembre 2026",
+    description: "Desarrollé sistemas internos y brindé soporte a los equipos y sistemas de la clínica.",
+    technologies: ["Docker", "Linux", "SSH"],
+    contributions: [
+      "Desarrollé el registro asistencial y la mesa de partes.",
+      "Rediseñé la web institucional y corregí errores de los sistemas internos.",
+      "Desplegué proyectos con Docker en servidores locales y consulté información de la intranet mediante SSH.",
+      "Atendí incidencias técnicas de las áreas asistencial y administrativa.",
+    ],
+  },
+  {
+    id: "ozado",
+    role: "Desarrollador Frontend Junior",
+    company: "Ozado",
+    period: "Marzo 2026 – Julio 2026",
+    description: "Desarrollé páginas e interfaces web con WordPress, React y Next.js.",
+    technologies: ["WordPress", "React", "Next.js", "MySQL", "PostgreSQL"],
+    contributions: [
+      "Construí interfaces adaptadas a los requisitos de los proyectos.",
+      "Integré y gestioné datos con MySQL y PostgreSQL.",
+      "Colaboré en mejoras de usabilidad y mantenimiento del frontend.",
+    ],
+  },
+  {
+    id: "invitro",
+    role: "Desarrollador Frontend",
+    company: "Invitro Agencia",
+    period: "Noviembre 2025 – Enero 2026",
+    description: "Desarrollé sitios corporativos en WordPress y adapté su identidad visual.",
+    technologies: ["WordPress", "UI/UX"],
+    contributions: [
+      "Seleccioné e integré plugins para las necesidades de cada sitio.",
+      "Ajusté tipografías y recursos gráficos, y colaboré en la optimización de carga.",
+      "Revisé la adaptación de las páginas en distintos tamaños y navegadores.",
+    ],
+  },
+  {
+    id: "printer-backend",
+    role: "Desarrollador Backend",
+    company: "Servicios y Tecnología Printer M&D",
+    period: "Agosto 2025 – Octubre 2025",
+    description: "Implementé autenticación de usuarios y APIs REST con Laravel.",
+    technologies: ["Laravel", "PHP", "React"],
+    contributions: [
+      "Implementé funciones de autenticación de usuarios.",
+      "Desarrollé endpoints REST para gestionar peticiones.",
+      "Trabajé con Laravel y React en el entorno de desarrollo.",
+    ],
+  },
+  {
+    id: "icsm",
+    role: "Desarrollador Full Stack",
+    company: "Instituto Científico Sostenible Minero",
+    period: "Agosto 2024 – Diciembre 2024",
+    description: "Colaboré en el desarrollo del sistema, sus datos y la interacción entre componentes.",
+    technologies: ["Bases de datos", "Pruebas de software"],
+    contributions: [
+      "Colaboré en la creación y optimización de la base de datos.",
+      "Trabajé en elementos de diseño e interacción de la interfaz.",
+      "Realicé pruebas unitarias y de integración.",
+    ],
+  },
+  {
+    id: "printer-frontend",
+    role: "Desarrollador Frontend",
+    company: "Servicios y Tecnología Printer M&D",
+    period: "Febrero 2024 – Julio 2024",
+    description: "Desarrollé interfaces de usuario con HTML, TypeScript y JavaScript.",
+    technologies: ["HTML", "TypeScript", "JavaScript"],
+    contributions: [
+      "Adapté interfaces a los requisitos del proyecto.",
+      "Colaboré con diseñadores y desarrolladores backend.",
+      "Creé herramientas para mejorar la interacción con el sitio.",
+    ],
+  },
+]

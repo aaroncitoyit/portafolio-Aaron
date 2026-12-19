@@ -1,41 +1,21 @@
-import SkillCategory from "./SkillCategory";
-import SectionTitle from "../ui/SectionTitle";
-import Container from "../ui/Container";
+import { skills } from "../../data/skills"
+import Card from "../ui/Card"
+import Section from "../ui/Section"
+import TagList from "../ui/TagList"
 
-import { skills } from "../../data/skills";
-
-
-function Skills(){
-    return(
-        <section id="skills" className="py-16 sm:py-20 lg:py-24">
-            <Container>
-                <SectionTitle 
-                    title="Habilidades" 
-                    subtitle="Tecnologías que domino"
-                />
-                <div    
-                    className="
-                        grid
-                        grid-cols-1
-                        sm:grid-cols-2
-                        gap-6
-                        sm:gap-8
-                        mt-12 lg:mt-16
-                        items-stretch
-                ">
-                    {skills.map((category) => (
-                    
-                        <SkillCategory 
-                            key={category.id}
-                            icon={category.icon}
-                            title={category.title}
-                            description={category.description}
-                            items={category.items}
-                        />
-                    ))}
-                </div>
-            </Container>
-        </section>
-    );
+function Skills() {
+  return (
+    <Section id="skills" title="Habilidades" subtitle="Tecnologías y herramientas">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {skills.map((category) => (
+          <Card key={category.id} className="space-y-4 p-5">
+            <h3 className="text-lg font-bold text-white">{category.title}</h3>
+            <TagList items={category.items} label={category.title} />
+          </Card>
+        ))}
+      </div>
+    </Section>
+  )
 }
-export default Skills;
+
+export default Skills

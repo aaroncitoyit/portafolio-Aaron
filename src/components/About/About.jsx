@@ -1,35 +1,14 @@
-import Container from "../ui/Container";
-import AboutCard from "./AboutCard";
-import AboutContent from "./AboutContent";
-import SectionTitle from "../ui/SectionTitle";
+import { profile } from "../../data/profile"
+import Section from "../ui/Section"
 
-
-function About(){
-    return(
-        <section 
-            id="about"
-            className="py-32"
-            >
-                <Container>
-
-                    <SectionTitle 
-                        title="Sobre mí" 
-                        subtitle="Conoce un poco más sobre mi"
-                    />
-
-                    <div 
-                        className="
-                            grid
-                            lg:grid-cols-2
-                            gap-20
-                            items-center
-                        ">
-                            <AboutContent />
-                            <AboutCard />
-                    </div>
-                </Container>
-             
-        </section>
-    );
+function About() {
+  return (
+    <Section id="about" title="Sobre mí" subtitle="Perfil profesional" className="bg-slate-900/35">
+      <div className="max-w-3xl space-y-4 text-lg leading-relaxed text-slate-300">
+        {profile.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+      </div>
+    </Section>
+  )
 }
-export default About;
+
+export default About

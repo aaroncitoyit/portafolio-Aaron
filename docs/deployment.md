@@ -1,66 +1,32 @@
 # Despliegue
 
-Guía para publicar el proyecto en **Vercel**.
+El proyecto genera un sitio estático con Vite.
 
-> Estado: ⏳ Pendiente — se completa al cumplir la **Fase 5: Lanzamiento** del [ROADMAP](../ROADMAP.md).
+## Preparación local
 
-## Requisitos previos
+~~~powershell
+npm ci
+npm run lint
+npm run build
+npm run preview
+~~~
 
-- Cuenta en [Vercel](https://vercel.com).
-- Repositorio del proyecto subido a GitHub.
-- Build local verificado: `npm run build`.
+La compilación se guarda en `dist/`. Revisa el contenido del CV y los permisos de las capturas antes de publicar.
 
-## Despliegue automático (Git)
+## Rutas de la aplicación
 
-1. En Vercel, ir a **Add New → Project**.
-2. Seleccionar el repositorio del portafolio.
-3. Configurar el proyecto:
+La navegación utiliza rutas como `/proyectos` y `/contacto`. El servidor debe entregar `index.html` para las rutas de la aplicación y servir los archivos estáticos existentes desde `dist/`.
 
-   | Campo     | Valor             |
-   | --------- | ----------------- |
-   | Framework | **Vite**          |
-   | Build command | `npm run build` |
-   | Output directory | `dist`     |
+En desarrollo y con `npm run preview`, Vite proporciona esta respuesta. En otros proveedores, configura la reescritura de las rutas de la aplicación hacia `index.html`. Comprueba que abrir y recargar `/proyectos` funcione desde una pestaña nueva y que los archivos del CV y las imágenes se descarguen correctamente.
 
-4. En **Environment Variables**, añadir las necesarias (ver más abajo).
-5. Pulsar **Deploy**.
+## Vercel
 
-Cada push a la rama de producción genera un despliegue automático; los commits a ramas de revisión generan *preview deploys*.
+Al importar el repositorio, selecciona el entorno Vite, usa `npm run build` como comando de compilación y `dist` como directorio de salida.
 
-## Variables de entorno
+El archivo `vercel.json` incluido en la raíz configura la reescritura necesaria para abrir directamente las rutas del portafolio.
 
-| Variable | Descripción                     | Aplicación a |
-| -------- | ------------------------------- | ------------ |
-| `VITE_EMAIL` (ej.) | Email de contacto del formulario | Contact |
+Consulta la [guía de Vite en Vercel](https://vercel.com/docs/frameworks/frontend/vite) para la configuración de aplicaciones de una sola página.
 
-> Los valores van precedidos de `VITE_` para ser accesibles desde el cliente en Vite. Completar según se implementen servicios (formulario de contacto, API de GitHub, etc.).
+La versión actual no necesita variables de entorno para GitHub o contacto. Las credenciales privadas no deben incluirse en el cliente.
 
-## Build local
-
-```bash
-npm install   # instalar dependencias
-npm run build # genera la carpeta dist/
-npm run preview # previsualizar el build antes de publicar
-```
-
-## Dominio personalizado
-
-1. En el panel del proyecto ir a **Settings → Domains**.
-2. Añadir el dominio (`misitio.com` / `www.misitio.com`).
-3. Configurar los **DNS** en el proveedor del dominio según los registros que indique Vercel (usualmente `CNAME` para `www` y registros `A` para el dominio raíz).
-
-## Comandos útiles (CLI)
-
-```bash
-npm i -g vercel      # instalar la CLI
-vercel               # despliegue de vista previa
-vercel --prod        # despliegue a producción
-```
-
-## Despliegues notables
-
-| Fecha | Entorno | URL | Notas |
-| ----- | ------- | --- | ----- |
-| —     | —       | —   | Pendiente |
-
-Registrar cada despliegue importante en el [CHANGELOG](../CHANGELOG.md).
+Para un dominio propio, sigue las instrucciones de DNS que indique el proveedor de despliegue.

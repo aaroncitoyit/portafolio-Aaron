@@ -6,6 +6,12 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es/1.1.0/) y el p
 
 ## [Sin publicar]
 
+### Actualizado
+- Perfil, experiencia y formación según el CV actualizado.
+- Proyectos personales, acciones de contacto y descarga del CV.
+- Tarjetas adaptables, navegación móvil y componentes compartidos.
+- Documentación de arquitectura, diseño y tareas de mejora.
+
 ### Añadido
 - Estructura inicial del proyecto con Vite, React 19 y JavaScript.
 - Configuración de Tailwind CSS.

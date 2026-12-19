@@ -1,108 +1,55 @@
-import { FaGithub, FaExternalLinkAlt, FaCode } from "react-icons/fa";
-import Badge from "../ui/Badge";
+import { FaCode, FaShoppingCart, FaTasks, FaWindowMaximize } from "react-icons/fa"
+import ActionLink from "../ui/ActionLink"
+import Card from "../ui/Card"
+import TagList from "../ui/TagList"
 
-const cardStyles = `
-  group
-  bg-gradient-to-br
-  from-(--color-card)
-  to-(--color-surface)
-  border
-  border-(--color-border)
-  rounded-2xl
-  overflow-hidden
-  flex
-  flex-col
-  transition-all
-  duration-500
-  hover:border-sky-500/30
-  hover:shadow-2xl
-  hover:shadow-sky-500/10
-  hover:-translate-y-1
-`;
-
-const imageWrapperStyles = `
-  relative
-  h-48
-  sm:h-52
-  bg-(--color-surface)
-  overflow-hidden
-`;
-
-const contentStyles = "p-6 flex flex-col gap-4 flex-1";
-
-function ProjectCard({ name, description, image, technologies, github, demo }) {
-    return (
-        <article className={cardStyles}>
-            <div className={imageWrapperStyles}>
-                {image ? (
-                    <img
-                        src={image}
-                        alt={name}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-sky-500/10 to-indigo-500/10">
-                        <FaCode className="text-4xl text-sky-500/30" />
-                    </div>
-                )}
-
-                <div className="absolute inset-0 bg-gradient-to-t from-(--color-background)/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-
-                <div className="absolute top-4 left-4 w-10 h-10 rounded-xl bg-(--color-background)/80 backdrop-blur-sm border border-(--color-border) flex items-center justify-center text-sky-400">
-                    <FaCode className="text-sm" />
-                </div>
-
-                <div className="absolute bottom-4 right-4 px-3 py-1 rounded-lg bg-sky-500/20 backdrop-blur-sm border border-sky-500/30 text-sky-400 text-xs font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    Ver proyecto
-                </div>
-            </div>
-
-            <div className={contentStyles}>
-                <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                        <h3 className="text-lg font-bold text-(--color-title) mb-1 group-hover:text-sky-400 transition-colors duration-300">
-                            {name}
-                        </h3>
-                        <p className="text-sm text-(--color-muted) line-clamp-2">
-                            {description}
-                        </p>
-                    </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                    {technologies.slice(0, 4).map((t) => (
-                        <Badge key={t}>{t}</Badge>
-                    ))}
-                    {technologies.length > 4 && (
-                        <span className="inline-flex items-center px-2 py-1 rounded-full bg-(--color-surface) border border-(--color-border) text-(--color-muted) text-xs font-medium">
-                            +{technologies.length - 4}
-                        </span>
-                    )}
-                </div>
-
-                <div className="flex gap-3 mt-auto pt-4 border-t border-(--color-border)">
-                    <a
-                        href={github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 flex items-center justify-center gap-2 h-11 rounded-xl border border-(--color-border) bg-(--color-surface) text-(--color-text) text-sm font-medium hover:bg-(--color-card) hover:border-sky-500/50 hover:text-sky-400 transition-all duration-300"
-                    >
-                        <FaGithub className="w-4 h-4" />
-                        Código
-                    </a>
-                    <a
-                        href={demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex-1 flex items-center justify-center gap-2 h-11 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white text-sm font-semibold hover:from-sky-400 hover:to-indigo-500 hover:shadow-lg hover:shadow-sky-500/25 transition-all duration-300"
-                    >
-                        Demo
-                        <FaExternalLinkAlt className="w-3.5 h-3.5" />
-                    </a>
-                </div>
-            </div>
-        </article>
-    );
+const categoryIcons = {
+  "Landing page comercial": FaWindowMaximize,
+  "Gestión de tareas": FaTasks,
+  "Comercio electrónico": FaShoppingCart,
 }
 
-export default ProjectCard;
+function ProjectCard({ project }) {
+  const Icon = categoryIcons[project.category] || FaCode
+
+  return (
+    <Card className="flex flex-col overflow-hidden">
+      {project.image ? (
+        <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" className="aspect-video w-full bg-slate-100 object-contain" />
+      ) : (
+        <div className="flex min-h-24 items-center justify-between gap-3 bg-gradient-to-br from-sky-950 to-indigo-950 px-5 py-4">
+          <span className="text-sm font-semibold text-sky-200">{project.category}</span>
+          <Icon aria-hidden="true" className="text-3xl text-sky-300/80" />
+        </div>
+      )}
+      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+        <div>
+          {project.image && <p className="text-sm font-semibold text-sky-300">{project.category}</p>}
+          <h3 className="mt-1 text-xl font-bold text-white">{project.title}</h3>
+        </div>
+        <p className="leading-relaxed text-slate-300">{project.summary}</p>
+        <TagList items={project.technologies} />
+        <div className="mt-auto space-y-3 border-t border-slate-700 pt-4">
+          {!!project.features?.length && <details className="group">
+            <summary className="cursor-pointer rounded-lg py-2 font-semibold text-sky-300 hover:text-sky-200">
+              <span className="group-open:hidden">Ver funcionalidades</span>
+              <span className="hidden group-open:inline">Ocultar funcionalidades</span>
+              <span className="sr-only"> de {project.title}</span>
+            </summary>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-slate-300">
+              {project.features.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+          </details>}
+          {(project.repositoryUrl || project.demoUrl) && (
+            <div className="flex flex-wrap gap-2">
+              {project.repositoryUrl && <ActionLink href={project.repositoryUrl} variant="secondary" external>Ver código</ActionLink>}
+              {project.demoUrl && <ActionLink href={project.demoUrl} variant="secondary" external>{project.demoLabel || "Ver demo"}</ActionLink>}
+            </div>
+          )}
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+export default ProjectCard

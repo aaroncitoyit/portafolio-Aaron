@@ -1,5 +1,7 @@
 # Roadmap
 
+El plan vigente y sus tareas están en la [auditoría del portafolio](./docs/auditoria-portafolio-ux.md). Las fases siguientes se conservan como historial del diseño inicial.
+
 Plan de desarrollo del portafolio. Cada tarea se marca como completada (`[x]`) una vez terminada.
 
 > **Estado actual del proyecto:** Fase 1 — Hero (Sprint 1 completo)

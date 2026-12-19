@@ -1,23 +1,9 @@
-function Card({children}){
-    return(
-        <div
-            className="
-
-            bg-slate-800
-            rounded-2xl
-            p-6
-            border
-            border-slate-700
-
-            hover:border-sky-400
-
-            duration-300
-
-            "
-        
-        >
-            {children}
-        </div>
-    );
+function Card({ children, className = "" }) {
+  return (
+    <article className={`min-w-0 rounded-2xl border border-slate-700 bg-slate-900/70 ${className}`}>
+      {children}
+    </article>
+  )
 }
-export default Card;
+
+export default Card

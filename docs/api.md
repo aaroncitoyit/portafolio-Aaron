@@ -1,35 +1,11 @@
-# API
+# Integraciones
 
-Documentación de los endpoints e integraciones que consume el portafolio.
+## GitHub
 
-> Estado: ⏳ Pendiente — el proyecto aún no tiene integraciones con API.
+`src/lib/github.js` consulta `GET https://api.github.com/users/{username}` con el nombre configurado en el perfil. La vista muestra repositorios públicos y seguidores.
 
-## Integraciones previstas
+La consulta es pública y no requiere token. Si falla por red o por límites de solicitudes, la página conserva el enlace directo al perfil. La solicitud se cancela al desmontar el componente.
 
-### Formulario de contacto
+## Contacto
 
-- **Proveedor**: Pendiente de definir (EmailJS, servicio propio con Spring Boot, etc.).
-- **Método**: `POST`.
-- **Variables requeridas**: definidas en [deployment.md](./deployment.md) (variables `VITE_*`).
-
-### GitHub
-
-- **Endpoints**: estadísticas de perfil y repositorios.
-- **Autenticación**: token de GitHub (`classic` / `fine-grained`) con permisos de solo lectura.
-- **Uso previsto**: sección **GitHub** del portafolio.
-
-## Registro de endpoints (plantilla)
-
-Al implementarse, documentar cada integración con este formato:
-
-```
-### <Nombre>
-
-- **URL**: `https://...`
-- **Método**: GET/POST
-- **Cabeceras**: ...
-- **Autenticación**: ...
-- **Respuesta**: ...
-```
-
-Cuando exista una API real, actualizar este documento y vincularlo desde [README](../README.md).
+El botón principal abre la redacción de Gmail con el destinatario del perfil y un asunto preparado. La opción alternativa usa `mailto:` para otra aplicación de correo. El visitante envía el mensaje desde su cuenta. El sitio no recibe ni envía mensajes desde un servidor.

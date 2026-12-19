@@ -1,33 +1,15 @@
-import ProjectCard from "./ProjectCard";
-import SectionTitle from "../ui/SectionTitle";
-import Container from "../ui/Container";
-import { projects } from "../../data/projects";
+import { projects } from "../../data/projects"
+import Section from "../ui/Section"
+import ProjectCard from "./ProjectCard"
 
-function Projects(){
-    return(
-        <section id="projects" className="py-16 sm:py-20 lg:py-24">
-            <Container>
-                <SectionTitle 
-                    title="Proyectos" 
-                    subtitle="Algunos de mis trabajos"
-                />
-                <div className="
-                    grid
-                    grid-cols-1
-                    md:grid-cols-2
-                    lg:grid-cols-3
-                    gap-6
-                    sm:gap-8
-                    mt-12 lg:mt-16
-                ">
-                    {projects.map((project) => (
-                        <ProjectCard key={project.id} {...project} />
-                    ))}
-
-                </div>
-            </Container>
-        </section>
-    );
+function Projects() {
+  return (
+    <Section id="projects" title="Proyectos destacados" subtitle="Proyectos personales y comerciales">
+      <div className="grid items-stretch gap-5 md:grid-cols-2 xl:grid-cols-3">
+        {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+      </div>
+    </Section>
+  )
 }
 
-export default Projects;
+export default Projects

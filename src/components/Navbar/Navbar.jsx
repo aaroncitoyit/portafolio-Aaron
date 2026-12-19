@@ -1,140 +1,123 @@
-import { useEffect, useRef, useState } from "react";
-import { profile } from "../../data/profile";
-import Container from "../ui/Container";
-import Logo from "./Logo";
-import MobileMenu from "./MobileMenu";
-import NavLinks from "./NavLinks";
+import { useEffect, useRef, useState } from "react"
+import { Link } from "react-router-dom"
+import { FaBars, FaTimes } from "react-icons/fa"
+import { navigation, routes } from "../../data/navigation"
+import { profile } from "../../data/profile"
+import ActionLink from "../ui/ActionLink"
+import Container from "../ui/Container"
 
-function Navbar(){
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-    const [isHeaderVisible, setIsHeaderVisible] = useState(true);
-    const lastScrollY = useRef(0);
-
-    const gmailContactHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.social.email)}&su=${encodeURIComponent('Consulta desde mi portafolio')}&body=${encodeURIComponent('Hola Aaron,\n\nMe gustaría hablar contigo sobre una oportunidad.\n\nSaludos.')}`;
-
-    const links = [
-        { name: "Acerca de", href: "#about" },
-        { name: "Educación", href: "#education" },
-        { name: "Habilidades", href: "#skills" },
-        { name: "Proyectos", href: "#projects" },
-        { name: "GitHub", href: "#github" },
-    ];
-
-    useEffect(() => {
-        const handleScroll = () => {
-            const currentY = window.scrollY;
-
-            if (currentY <= 24) {
-                setIsHeaderVisible(true);
-                lastScrollY.current = currentY;
-                return;
-            }
-
-            const shouldShowHeader = currentY < lastScrollY.current;
-            setIsHeaderVisible(shouldShowHeader);
-            lastScrollY.current = currentY;
-        };
-
-        const handlePointerMove = (event) => {
-            if (event.clientY <= 110) {
-                setIsHeaderVisible(true);
-            }
-        };
-
-        window.addEventListener("scroll", handleScroll);
-        window.addEventListener("pointermove", handlePointerMove);
-
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-            window.removeEventListener("pointermove", handlePointerMove);
-        };
-    }, []);
-
-    const closeMobileMenu = () => setIsMobileMenuOpen(false);
-
-    return(
-        <header 
-            className={
-                `fixed top-0 left-0 w-full z-50 bg-(--color-background)/90 backdrop-blur-md border-b border-(--color-border) transition-transform duration-300 ease-out ${
-                    isHeaderVisible ? "translate-y-0" : "-translate-y-full"
-                }`
-            }
+function NavigationLinks({ mobile = false, onNavigate, hidden = false }) {
+  return (
+    <nav
+      id={mobile ? "mobile-navigation" : undefined}
+      aria-label={mobile ? "Navegación móvil" : "Navegación principal"}
+      hidden={hidden}
+      className={mobile ? "lg:hidden" : "hidden lg:block"}
+    >
+      <ul className={mobile ? "space-y-1" : "flex items-center gap-5 xl:gap-8"}>
+        {navigation.map(({ label, to }) => (
+          <li key={to}>
+            <Link
+              to={to}
+              onClick={onNavigate}
+              className="block rounded-lg px-2 py-2 font-medium text-slate-300 transition-colors hover:text-sky-300"
             >
-                <Container className="px-6">
-                    <div 
-                        className="h-20 flex items-center justify-between"
-                        >
-                            <Logo />
-                            <NavLinks />
-
-                            <div className="flex items-center gap-3">
-                                <a
-                                    href={gmailContactHref}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="
-                                        hidden
-                                        lg:inline-flex
-                                        items-center
-                                        justify-center
-                                        rounded-xl
-                                        bg-sky-500
-                                        px-4
-                                        py-2.5
-                                        text-sm
-                                        font-semibold
-                                        text-white
-                                        shadow-lg
-                                        shadow-sky-500/20
-                                        transition-all
-                                        duration-300
-                                        hover:bg-sky-400
-                                        hover:shadow-sky-400/30
-                                        hover:-translate-y-0.5
-                                    "
-                                >
-                                    Contactar
-                                </a>
-
-                                <a
-                                    href={gmailContactHref}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="
-                                        inline-flex
-                                        lg:hidden
-                                        items-center
-                                        justify-center
-                                        rounded-xl
-                                        bg-sky-500
-                                        px-3
-                                        py-2
-                                        text-sm
-                                        font-semibold
-                                        text-white
-                                        shadow-lg
-                                        shadow-sky-500/20
-                                        transition-all
-                                        duration-300
-                                        hover:bg-sky-400
-                                        hover:shadow-sky-400/30
-                                        hover:-translate-y-0.5
-                                    "
-                                >
-                                    Contactar
-                                </a>
-
-                                <MobileMenu 
-                                    isOpen={isMobileMenuOpen} 
-                                    onToggle={setIsMobileMenuOpen}
-                                    links={links}
-                                    onLinkClick={closeMobileMenu}
-                                />
-                            </div>
-                        </div>
-                </Container>
-        </header>
-    );
+              {label}
+            </Link>
+          </li>
+        ))}
+        {mobile && (
+          <li>
+            <Link
+              to={routes.contact}
+              onClick={onNavigate}
+              className="block rounded-lg px-2 py-2 font-medium text-sky-300 hover:text-sky-200"
+            >
+              Contactar
+            </Link>
+          </li>
+        )}
+      </ul>
+    </nav>
+  )
 }
 
-export default Navbar;
+function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const headerRef = useRef(null)
+  const toggleRef = useRef(null)
+
+  useEffect(() => {
+    if (!menuOpen) return undefined
+
+    const desktop = window.matchMedia("(min-width: 64rem)")
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false)
+    }
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    const closeOutside = (event) => {
+      if (!headerRef.current?.contains(event.target)) setMenuOpen(false)
+    }
+
+    desktop.addEventListener("change", closeOnDesktop)
+    document.addEventListener("keydown", closeOnEscape)
+    document.addEventListener("pointerdown", closeOutside)
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop)
+      document.removeEventListener("keydown", closeOnEscape)
+      document.removeEventListener("pointerdown", closeOutside)
+    }
+  }, [menuOpen])
+
+  return (
+    <header
+      ref={headerRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setMenuOpen(false)
+      }}
+      className="sticky top-0 z-40 border-b border-slate-800 bg-slate-950/95 backdrop-blur"
+    >
+      <Container>
+        <div className="flex min-h-16 items-center justify-between gap-3">
+          <Link
+            to={routes.home}
+            onClick={() => setMenuOpen(false)}
+            className="shrink-0 text-xl font-bold tracking-tight text-white"
+          >
+            {profile.name.split(" ")[0]}<span className="text-sky-400">.</span>
+          </Link>
+          <NavigationLinks />
+          <div className="hidden lg:block">
+            <ActionLink to={routes.contact}>Contactar</ActionLink>
+          </div>
+          <button
+            ref={toggleRef}
+            type="button"
+            aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+            className="flex size-11 items-center justify-center rounded-lg border border-slate-700 text-xl text-white hover:border-sky-400 lg:hidden"
+          >
+            {menuOpen ? <FaTimes aria-hidden="true" /> : <FaBars aria-hidden="true" />}
+          </button>
+        </div>
+      </Container>
+      <div
+        hidden={!menuOpen}
+        className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-700 bg-slate-950 shadow-xl lg:hidden"
+      >
+        <Container className="py-3">
+          <NavigationLinks mobile hidden={!menuOpen} onNavigate={() => setMenuOpen(false)} />
+        </Container>
+      </div>
+    </header>
+  )
+}
+
+export default Navbar
